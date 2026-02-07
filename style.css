@@ -1,0 +1,236 @@
+
+/* ================== RESET ================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    radial-gradient(circle at 20% 10%, #3a155f 0%, transparent 40%),
+    radial-gradient(circle at 80% 90%, #0f4b63 0%, transparent 40%),
+    linear-gradient(180deg, #05050b 0%, #070714 100%);
+  color: #e9ecff;
+}
+
+/* ================== APP ================== */
+.app {
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 24px;
+}
+
+/* ================== HEADER ================== */
+.header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.header h1 {
+  font-size: 54px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  background: linear-gradient(
+    90deg,
+    #ff4fd8,
+    #7a5cff,
+    #4fdcff,
+    #ff4fd8
+  );
+  background-size: 300% 100%;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: gradientFlow 6s ease-in-out infinite;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.header p {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 24px;
+  color: #aab2ff;
+  letter-spacing: 0.04em;
+}
+
+/* ================== LAYOUT ================== */
+.layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================== CARD (GLASS) ================== */
+.card {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(30, 20, 60, 0.65),
+      rgba(12, 14, 30, 0.65)
+    );
+  border-radius: 26px;
+  padding: 26px;
+  backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.06),
+    0 30px 80px rgba(0,0,0,0.6);
+}
+
+/* ================== LABEL ================== */
+.label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #ff9be6;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+/* ================== TEXTAREA ================== */
+textarea {
+  width: 100%;
+  min-height: 120px;
+  border-radius: 18px;
+  border: none;
+  padding: 16px;
+  background: rgba(255,255,255,0.04);
+  color: #eef1ff;
+  font-size: 14px;
+  line-height: 1.6;
+  outline: none;
+  resize: vertical;
+  margin-bottom: 20px;
+}
+
+textarea::placeholder {
+  color: #7e88d8;
+}
+
+/* ================== PRIMARY BUTTON ================== */
+button.primary {
+  width: 100%;
+  padding: 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #0b0214;
+  background: linear-gradient(
+    90deg,
+    #ff1fd1,
+    #7a3cff,
+    #2de2ff
+  );
+  box-shadow:
+    0 0 60px rgba(255, 31, 209, 0.4),
+    0 30px 80px rgba(0,0,0,0.6);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 90px rgba(255, 31, 209, 0.6),
+    0 40px 100px rgba(0,0,0,0.7);
+}
+
+
+
+/* ================== GUIDE PANEL ================== */
+.concept,
+.analogy {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.card-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #dfe3ff;
+  max-width: 95%;
+}
+
+
+/* ================== HINTS ================== */
+.hints {
+  margin-top: 10px;
+}
+
+.hint {
+  background: rgba(255,255,255,0.04);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  opacity: 0.35;
+  border: 1px dashed rgba(170,180,255,0.25);
+  font-size: 14px;
+}
+
+.hints-title {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ff9be6;
+  margin-bottom: 12px;
+  opacity: 0.9;
+}
+
+.hint.locked {
+  opacity: 0.35;
+}
+
+.hint:not(.locked) {
+  opacity: 1;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 79, 216, 0.25),
+    rgba(79, 220, 255, 0.25)
+  );
+  border: none;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.45);
+}
+
+.hint:not(.locked):hover {
+  transform: translateY(-2px);
+}
+
+/* ================== SUBTLE STATES ================== */
+.hidden {
+  display: none;
+}

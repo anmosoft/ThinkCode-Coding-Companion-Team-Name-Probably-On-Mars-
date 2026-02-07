@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ThinkCode</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+<div class="app">
+
+  <header class="header">
+    <h1>🧠 ThinkCode</h1>
+    <p id="subtitle">Let’s figure this out together ✨</p>
+  </header>
+
+  <div class="card">
+    <p class="label">📝 What are you trying to do?</p>
+    <textarea id="problem" placeholder="Describe the problem in your own words…"></textarea>
+  </div>
+<br>
+  <div class="card">
+    <p class="label">🧩 What did you write?</p>
+    <textarea id="code" placeholder="Paste your buggy code here…"></textarea>
+  </div>
+<br>
+<div> <button id="guideBtn" class="primary" >Guide Me 😊</button> </div>
+<br>
+  <!-- AI RESPONSE -->
+  <div id="aiArea" class="hidden">
+
+    <div class="card concept" id="conceptCard">
+  <div class="card-title">
+    🤔 <span>What’s happening?</span>
+  </div>
+  <p class="card-text" id="conceptText"></p>
+</div>
+<br>
+<div class="card analogy" id="analogyCard">
+  <div class="card-title">
+    🧠 <span>Think of it like this:</span>
+  </div>
+  <p class="card-text" id="analogyText"></p>
+</div>
+
+    <div class="hints">
+       <div class="hints-title">Socratic Hints</div>
+      <div class="hint locked" id="hint1">💡 Small hint</div>
+      <div class="hint locked" id="hint2">💡 More help</div>
+      <div class="hint locked" id="hint3">💡 Almost there</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
